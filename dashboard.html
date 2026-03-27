@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EduBridge Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0f0f1a;
+    color: white;
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: linear-gradient(#6a11cb, #ff4ecd);
+    padding: 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+}
+
+/* Menu */
+.menu {
+    margin-top: 30px;
+}
+
+.menu div {
+    padding: 12px;
+    margin: 10px 0;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.menu div:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    margin: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* Animation */
+.fade {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(10px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* Progress Bar */
+.bar {
+    background: rgba(255,255,255,0.2);
+    height: 10px;
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.bar div {
+    height: 100%;
+    background: linear-gradient(to right, #ff4ecd, #6a11cb);
+    transition: 0.5s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>EduBridge</h2>
+
+    <div class="menu">
+        <div onclick="load('course')">Courses</div>
+        <div onclick="load('progress')">Progress</div>
+        <div onclick="load('assignment')">Assignments</div>
+        <div onclick="load('profile')">Profile</div>
+    </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+    <div id="content" class="fade"></div>
+</div>
+
+<script>
+
+// 🔐 Protect page
+if(!localStorage.getItem("user")){
+    window.location.href = "index.html";
+}
+
+// Get user
+let user = JSON.parse(localStorage.getItem("user"));
+
+// Load sections
+function load(section){
+    let content = document.getElementById("content");
+
+    // COURSES
+    if(section === "course"){
+        content.innerHTML = `
+        <h2>Courses</h2>
+
+        <div class="card" onclick="goPage('cprogramming.html')">
+            C Programming
+        </div>
+
+        <div class="card" onclick="goPage('maths.html')">
+            Engineering Mathematics
+        </div>
+
+        <div class="card" onclick="goPage('electronics.html')">
+            Electronics Engineering
+        </div>
+        `;
+    }
+
+    // PROGRESS
+    else if(section === "progress"){
+
+    let c1 = parseInt(localStorage.getItem("c_conditional_score")) || 0;
+    let c2 = parseInt(localStorage.getItem("c_loops_score")) || 0;
+    let c3 = parseInt(localStorage.getItem("c_print_score")) || 0;
+
+    let m1 = parseInt(localStorage.getItem("maths_matrices_score")) || 0;
+    let m2 = parseInt(localStorage.getItem("maths_diff_score")) || 0;
+    let m3 = parseInt(localStorage.getItem("maths_integration_score")) || 0;
+
+    let e1 = parseInt(localStorage.getItem("electronics_semiconductor_score")) || 0;
+    let e2 = parseInt(localStorage.getItem("electronics_pn_score")) || 0;
+    let e3 = parseInt(localStorage.getItem("electronics_zener_score")) || 0;
+
+    let c_avg = ((c1 + c2 + c3) / 15) * 100;
+    let m_avg = ((m1 + m2 + m3) / 15) * 100;
+    let e_avg = ((e1 + e2 + e3) / 15) * 100;
+
+    function getStars(avg){
+        if(avg >= 80) return "⭐⭐⭐⭐⭐";
+        if(avg >= 60) return "⭐⭐⭐⭐";
+        if(avg >= 40) return "⭐⭐⭐";
+        if(avg >= 20) return "⭐⭐";
+        return "⭐";
+    }
+
+    content.innerHTML = `
+    <h2>Progress</h2>
+
+    <div class="card">
+        C Programming - ${c_avg.toFixed(0)}% ${getStars(c_avg)}
+        <div class="bar"><div style="width:${c_avg}%"></div></div>
+    </div>
+
+    <div class="card">
+        Mathematics - ${m_avg.toFixed(0)}% ${getStars(m_avg)}
+        <div class="bar"><div style="width:${m_avg}%"></div></div>
+    </div>
+
+    <div class="card">
+        Electronics - ${e_avg.toFixed(0)}% ${getStars(e_avg)}
+        <div class="bar"><div style="width:${e_avg}%"></div></div>
+    </div>
+    `;
+}
+
+    // ASSIGNMENTS
+    else if(section === "assignment"){
+        content.innerHTML = `
+        <h2>Assignments</h2>
+
+        <div class="card" onclick="openAssignment('c')">
+            C Programming Assignment
+        </div>
+
+        <div class="card" onclick="openAssignment('maths')">
+            Mathematics Assignment
+        </div>
+
+        <div class="card" onclick="openAssignment('electronics')">
+            Electronics Assignment
+        </div>
+        `;
+    }
+
+    // PROFILE
+    else if(section === "profile"){
+        content.innerHTML = `
+        <h2>Profile</h2>
+
+        <p><b>Name:</b> ${user.name}</p>
+        <p><b>Age:</b> ${user.age}</p>
+        <p><b>Phone:</b> ${user.phone}</p>
+        <p><b>Email:</b> ${user.email}</p>
+
+        <div class="card" onclick="logout()">Logout</div>
+        `;
+    }
+}
+
+// Navigation
+function goPage(page){
+    window.location.href = page;
+}
+
+// Assignment navigation (IMPORTANT)
+function openAssignment(subject){
+    window.location.href = "assignment.html?sub=" + subject;
+}
+
+// Logout
+function logout(){
+    localStorage.removeItem("user");
+    window.location.href = "index.html";
+}
+
+// Default page
+load('course');
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>C Conditional Assignment</title>
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(to right,#6a11cb,#ff4ecd);
+    color:white;
+    padding:20px;
+}
+.card{
+    background: rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:10px;
+}
+button{
+    margin-top:15px;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>Conditional Statements</h2>
+
+<p>1. Which is used for decision making?</p>
+<input type="radio" name="q1" value="correct"> if<br>
+<input type="radio" name="q1" value="wrong"> for<br>
+
+<p>2. if condition must be inside?</p>
+<input type="radio" name="q2" value="correct"> ()<br>
+<input type="radio" name="q2" value="wrong"> {}<br>
+
+<p>3. else is used with?</p>
+<input type="radio" name="q3" value="correct"> if<br>
+<input type="radio" name="q3" value="wrong"> while<br>
+
+<p>4. switch is used for?</p>
+<input type="radio" name="q4" value="correct"> multiple choices<br>
+<input type="radio" name="q4" value="wrong"> loops<br>
+
+<p>5. default is used in?</p>
+<input type="radio" name="q5" value="correct"> switch<br>
+<input type="radio" name="q5" value="wrong"> if<br>
+
+<button onclick="submitQuiz()">Submit</button>
+<button onclick="back()">⬅ Back</button>
+</div>
+
+<script>
+function submitQuiz(){
+
+    let score = 0;
+
+    if(document.querySelector('input[name="q1"]:checked')?.value==="correct") score++;
+    if(document.querySelector('input[name="q2"]:checked')?.value==="correct") score++;
+    if(document.querySelector('input[name="q3"]:checked')?.value==="correct") score++;
+    if(document.querySelector('input[name="q4"]:checked')?.value==="correct") score++;
+    if(document.querySelector('input[name="q5"]:checked')?.value==="correct") score++;
+
+    alert("Score: " + score + "/5 ⭐");
+
+    // 👉 THIS LINE IS THE MOST IMPORTANT
+    localStorage.setItem("c_conditional_score", score);
+}
+</script>
+</body>
+</html>

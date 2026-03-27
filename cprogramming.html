@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>C Programming</title>
+
+<style>
+body {
+    font-family: Poppins;
+    background: linear-gradient(135deg, #6a11cb, #ff4ecd);
+    color: white;
+    text-align: center;
+}
+
+.card {
+    margin: 20px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.2);
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>C Programming Concepts</h2>
+
+<div class="card" onclick="openConcept(1)">Conditional Statements</div>
+<div class="card" onclick="openConcept(2)">Loop Statements</div>
+<div class="card" onclick="openConcept(3)">Print Statements</div>
+
+<script>
+function openConcept(id){
+    window.location.href = "concept" + id + ".html";
+}
+</script>
+
+</body>
+</html>

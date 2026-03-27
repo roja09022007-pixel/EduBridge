@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Maths - Matrices</title>
+<style>
+body{font-family:Arial;background:linear-gradient(to right,#6a11cb,#ff4ecd);color:white;padding:20px;}
+.card{background:rgba(255,255,255,0.1);padding:20px;border-radius:10px;}
+button{margin-top:15px;padding:10px;border:none;border-radius:8px;}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h2>Matrices</h2>
+
+<p>1. Order of matrix 3 rows 2 columns?</p>
+<input type="radio" name="q1" value="wrong"> 2×3<br>
+<input type="radio" name="q1" value="correct"> 3×2<br>
+<input type="radio" name="q1" value="wrong"> 3×3<br>
+
+<p>2. Determinant of [1 2; 3 4]?</p>
+<input type="radio" name="q2" value="correct"> -2<br>
+<input type="radio" name="q2" value="wrong"> 2<br>
+<input type="radio" name="q2" value="wrong"> 10<br>
+
+<p>3. Identity matrix has?</p>
+<input type="radio" name="q3" value="wrong"> All zeros<br>
+<input type="radio" name="q3" value="correct"> Ones on diagonal<br>
+<input type="radio" name="q3" value="wrong"> Random values<br>
+
+<p>4. Matrices can be added if?</p>
+<input type="radio" name="q4" value="correct"> Same order<br>
+<input type="radio" name="q4" value="wrong"> Same values<br>
+<input type="radio" name="q4" value="wrong"> Square only<br>
+
+<p>5. Transpose means?</p>
+<input type="radio" name="q5" value="wrong"> Multiply<br>
+<input type="radio" name="q5" value="correct"> Swap rows & columns<br>
+<input type="radio" name="q5" value="wrong"> Determinant<br>
+
+<button onclick="submitQuiz()">Submit</button>
+<button onclick="back()">⬅ Back</button>
+</div>
+
+<script>
+function submitQuiz(){
+let score=0;
+if(document.querySelector('input[name="q1"]:checked')?.value==="correct") score++;
+if(document.querySelector('input[name="q2"]:checked')?.value==="correct") score++;
+if(document.querySelector('input[name="q3"]:checked')?.value==="correct") score++;
+if(document.querySelector('input[name="q4"]:checked')?.value==="correct") score++;
+if(document.querySelector('input[name="q5"]:checked')?.value==="correct") score++;
+
+alert("Score: "+score+"/5 ⭐");
+localStorage.setItem("maths_matrices_score",score);
+}
+
+function back(){
+window.location.href="assignment.html?sub=maths";
+}
+</script>
+</body>
+</html>

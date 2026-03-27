@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Assignments</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #6a11cb, #ff4ecd);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 350px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+h2 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.back {
+    margin-top: 15px;
+    background: black;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container"></div>
+
+<script>
+
+// 🔐 Protect page
+if(!localStorage.getItem("user")){
+    window.location.href = "index.html";
+}
+
+// Navigation
+function go(page){
+    window.location.href = page;
+}
+
+// Back
+function back(){
+    window.location.href = "dashboard.html";
+}
+
+// Get subject from URL
+const params = new URLSearchParams(window.location.search);
+const subject = params.get("sub");
+
+const container = document.querySelector(".container");
+
+// 🔹 C PROGRAMMING
+if(subject === "c"){
+    container.innerHTML = `
+    <div class="card">
+        <h2>C Programming</h2>
+
+        <button onclick="go('c-conditional.html')">Conditional Statements</button>
+        <button onclick="go('c-loops.html')">Loop Statements</button>
+        <button onclick="go('c-print.html')">Print Statements</button>
+
+        <button class="back" onclick="back()">⬅ Back</button>
+    </div>
+    `;
+}
+
+// 🔹 MATHEMATICS
+else if(subject === "maths"){
+    container.innerHTML = `
+    <div class="card">
+        <h2>Mathematics</h2>
+
+        <button onclick="go('maths-matrices.html')">Matrices</button>
+        <button onclick="go('maths-differentiation.html')">Differentiation</button>
+        <button onclick="go('maths-integration.html')">Integration</button>
+
+        <button class="back" onclick="back()">⬅ Back</button>
+    </div>
+    `;
+}
+
+// 🔹 ELECTRONICS
+else if(subject === "electronics"){
+    container.innerHTML = `
+    <div class="card">
+        <h2>Electronics</h2>
+
+        <button onclick="go('electronics-semiconductor.html')">Semiconductors</button>
+        <button onclick="go('electronics-pn.html')">PN Junction</button>
+        <button onclick="go('electronics-zener.html')">Zener Diode</button>
+
+        <button class="back" onclick="back()">⬅ Back</button>
+    </div>
+    `;
+}
+
+// ❌ If nothing selected
+else{
+    container.innerHTML = `
+    <div class="card">
+        <h2>No Subject Selected</h2>
+        <button class="back" onclick="back()">⬅ Go Back</button>
+    </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>

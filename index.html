@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #cdc9c9, #ff4ecd);
+    font-family: Arial;
+}
+
+.container {
+    width: 340px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    background: #ff4ecd;
+    color: white;
+    border: none;
+}
+
+.link {
+    margin-top: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="container" id="loginBox">
+<h2>Login</h2>
+<input type="text" id="loginName" placeholder="Name">
+<input type="password" id="loginPassword" placeholder="Password">
+<button onclick="login()">Login</button>
+<div class="link" onclick="showRegister()">Register</div>
+</div>
+
+<!-- REGISTER -->
+<div class="container hidden" id="registerBox">
+<h2>Register</h2>
+<input type="text" id="name" placeholder="Name">
+<input type="number" id="age" placeholder="Age">
+<input type="text" id="phone" placeholder="Phone (10 digits)">
+<input type="email" id="email" placeholder="example@gmail.com">
+<input type="password" id="password" placeholder="Password (6 chars)">
+<button onclick="register()">Register</button>
+<div class="link" onclick="showLogin()">Back to Login</div>
+</div>
+
+<script>
+function showRegister(){
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("registerBox").classList.remove("hidden");
+}
+
+function showLogin(){
+    document.getElementById("registerBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+}
+
+function register(){
+    let name = document.getElementById("name").value.trim();
+    let age = document.getElementById("age").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    if(name === "" || age === "" || phone === "" || email === "" || password === ""){
+        alert("Fill all fields");
+        return;
+    }
+
+    // Store user
+    let user = { name, age, phone, email, password };
+
+    localStorage.setItem("user", JSON.stringify(user));
+
+    alert("Registered Successfully!");
+    showLogin();
+}
+function login(){
+    let stored = localStorage.getItem("user");
+
+    // ❌ First time (no user)
+    if(!stored){
+        alert("Not registered, please register first");
+        return;
+    }
+
+    // ✅ After registration → allow login always
+    alert("Login Successful!");
+    window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

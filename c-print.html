@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>C Print Assignment</title>
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(to right,#6a11cb,#ff4ecd);
+    color:white;
+    padding:20px;
+}
+.card{
+    background: rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:10px;
+}
+button{
+    margin-top:15px;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h2>Print Statements</h2>
+
+<p>1. Output function in C?</p>
+<input type="radio" name="q1" value="correct"> printf<br>
+<input type="radio" name="q1" value="wrong"> scanf<br>
+
+<p>2. Input function?</p>
+<input type="radio" name="q2" value="correct"> scanf<br>
+<input type="radio" name="q2" value="wrong"> printf<br>
+
+<p>3. Format specifier for int?</p>
+<input type="radio" name="q3" value="correct"> %d<br>
+<input type="radio" name="q3" value="wrong"> %f<br>
+
+<p>4. Format specifier for float?</p>
+<input type="radio" name="q4" value="correct"> %f<br>
+<input type="radio" name="q4" value="wrong"> %d<br>
+
+<p>5. Header file?</p>
+<input type="radio" name="q5" value="correct"> stdio.h<br>
+<input type="radio" name="q5" value="wrong"> math.h<br>
+
+<button onclick="submitQuiz()">Submit</button>
+<button onclick="back()">⬅ Back</button>
+</div>
+
+<script>
+function submitQuiz(){
+    let score = 0;
+
+    if(document.querySelector('input[name="q1"]:checked')?.value==="correct") score++;
+    if(document.querySelector('input[name="q2"]:checked')?.value==="correct") score++;
+    if(document.querySelector('input[name="q3"]:checked')?.value==="correct") score++;
+    if(document.querySelector('input[name="q4"]:checked')?.value==="correct") score++;
+    if(document.querySelector('input[name="q5"]:checked')?.value==="correct") score++;
+
+    alert("Score: "+score+"/5 ⭐");
+
+    localStorage.setItem("c_print_score", score);
+}
+
+function back(){
+    window.location.href="assignment.html?sub=c";
+}
+</script>
+
+</body>
+</html>
